@@ -31,7 +31,8 @@ phase=[Phase 1](phase-1.md)
 ## P1-C: FactSpace
 
 - [ ] The same snapshot, rules and definitions produce the same Facts.
-- [ ] A rule derives a Fact, and the Fact names its premises and rule version.
+- [ ] A rule derives a Fact, and its grounds are the rule, its version and the Facts
+  used in the reason.
 - [ ] Data and derived Facts are distinguishable for each attribute.
 - [ ] An Idea that fails the common criteria yields neither a Fact nor a
   derivation.
@@ -45,6 +46,8 @@ phase=[Phase 1](phase-1.md)
 - [ ] A user who cannot read a premise receives the same answer as when the Fact
   does not exist.
 - [ ] A changed permission takes effect on the next request.
+- [ ] The details of a reason reach only a user who can read every Fact used. Another
+  user gets no sign of a hidden premise, and logs hold no Fact value.
 - [ ] Without an answer about read permission, the Fact is withheld.
 - [ ] Inference with a declared condition returns the condition and does not
   change the FactSpace.

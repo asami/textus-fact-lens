@@ -101,6 +101,25 @@ version is used and marked as waiting for a rebuild.
 The FactSpace contains Facts for every user. No operation returns it before
 narrowing.
 
+## Reasons and grounds
+
+**Decided:** every rule Function gives a reason for its result, including a
+Constraint or Guideline that is false.
+
+**Proposed**, following the CNCF note:
+
+- A reason refers to the Facts used by identifier, version and attribute. It
+  contains no value.
+- The grounds of a derived Fact are the rule, its version and the Facts used in the
+  reason. No second provenance structure is kept.
+- A derived Fact is still withheld as a whole when a premise is hidden. For a
+  Constraint or Guideline evaluated on request, such a user gets only the message.
+  Neither answer shows that a hidden premise exists.
+- The details of a reason, with values looked up in the FactSpace version that was
+  used, go only to a user who can read every Fact used.
+- The Rule Engine does not check permission. This component does, before it returns
+  a reason.
+
 ## Dynamic inference
 
 **Proposed:** a request can evaluate a permitted RuleSet with declared
@@ -124,7 +143,7 @@ failure are different results, with the exception above for hidden premises.
 | Operation | Result |
 | --- | --- |
 | Get a FactScene | Facts and relations for a target, interest and purpose |
-| Explain a Fact | Premises, rule versions and sources that the user may read |
+| Explain a Fact | Reason, premises, rule versions and sources, for a user who may read all of them |
 | Infer with conditions | Conclusions under declared conditions, not stored |
 | Status | Versions, and whether a rebuild is waiting |
 
@@ -137,6 +156,7 @@ through MCP.
 | --- | --- |
 | Whether RDF derivation is part of an SIE search or an operation of its own | CNCF P114-11 |
 | Form of the source-read contract, and who permits disclosing a conclusion without its premises | CNCF P114-11 and the owner |
+| How long a FactSpace version is kept, so that the values behind a reason can be looked up | Phase 1 |
 | Storage of the FactSpace, sharing between runtimes, and full or partial rebuild | Phase 1 |
 | Which requests compare the source versions before answering | Phase 1 |
 | A question about a past date, which needs a FactSpace for that date | Phase 1 |
