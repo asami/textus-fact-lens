@@ -104,17 +104,17 @@ narrowing.
 ## Reasons and grounds
 
 **Decided:** every rule evaluation gives a reason, including a Constraint or
-Guideline that is false. The value of the Function and the Metadata are separate: the
-reason is in the Metadata of the evaluation result, not in the value.
+Guideline that is false. The value of the Function and the reason are separate. An
+evaluation returns a `Determination`, which holds the value and a `Conclusion` that
+explains it.
 
 **Proposed**, following the CNCF note:
 
 - A reason refers to the Facts used by identifier, version and attribute. It
   contains no value.
 - The value becomes the derived Fact. Its grounds, which are the rule, its version and
-  the Facts used, are taken from the Metadata of the evaluation result. No second
-  provenance structure is kept. The CNCF note proposes `ResultMetadata` in
-  goldenport-core for it, with references to the evidence and the definitions.
+  the Facts used, are taken from the Conclusion of the Determination. No second
+  provenance structure is kept.
 - An outcome of not matched or unknown derives no Fact.
 - A derived Fact is still withheld as a whole when a premise is hidden. For a
   Constraint or Guideline evaluated on request, such a user gets only the message.
