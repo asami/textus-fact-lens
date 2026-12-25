@@ -111,8 +111,9 @@ explains it.
 **Proposed**, following the CNCF note:
 
 - A reason refers to the Facts used by identifier, version and attribute. It
-  may also hold the values that decided the result. A confidential value is held in a
-  goldenport-core type that masks it in logs and other output.
+  may also hold the values that decided the result. A confidential value is held
+  as `Confidential`, the goldenport-core type that masks it in logs and other output
+  ([goldenport-core PR 2](https://github.com/asami/goldenport-core/pull/2)).
 - The value becomes the derived Fact. Its grounds, which are the rule, its version and
   the Facts used, are taken from the Conclusion of the Determination. No second
   provenance structure is kept.
