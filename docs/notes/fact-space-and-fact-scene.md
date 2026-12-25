@@ -112,7 +112,10 @@ reason is in the Metadata of the evaluation result, not in the value.
 - A reason refers to the Facts used by identifier, version and attribute. It
   contains no value.
 - The value becomes the derived Fact. Its grounds, which are the rule, its version and
-  the Facts used, are taken from the Metadata of the evaluation result. No second provenance structure is kept.
+  the Facts used, are taken from the Metadata of the evaluation result. No second
+  provenance structure is kept. The CNCF note proposes `ResultMetadata` in
+  goldenport-core for it, with references to the evidence and the definitions.
+- An outcome of not matched or unknown derives no Fact.
 - A derived Fact is still withheld as a whole when a premise is hidden. For a
   Constraint or Guideline evaluated on request, such a user gets only the message.
   Neither answer shows that a hidden premise exists.

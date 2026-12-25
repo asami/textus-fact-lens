@@ -46,7 +46,7 @@ through MCP.
 | --- | --- | --- |
 | P1-A Specification | Accepted contract for both stages, disclosure and operations | CNCF P114-11 for shared contracts |
 | P1-B CAR baseline | Component boundary in CML, build, empty read-only operations | P1-A |
-| P1-C FactSpace | Versioned build with rule extension, using the CNCF test implementation of the IdeaSpace SPI | P1-B, CNCF P114-07 (evaluation by identifier) and P114-12 |
+| P1-C FactSpace | Versioned build with rule extension, using the CNCF test implementation of the IdeaSpace SPI | P1-B, CNCF P114-05 (result metadata, which needs a goldenport-core release), P114-07 (evaluation by identifier) and P114-12 |
 | P1-D FactScene | Selection, disclosure, explanation, dynamic inference and MCP | P1-C, CNCF P114-13 (source-read contract) |
 | P1-E Joined route | The same scenarios with SIE and a rebuild request from a CNCF Job | P1-D, SIE Phase 8 handoff |
 | P1-F Closure | Validation, document alignment and independent review | P1-E |
