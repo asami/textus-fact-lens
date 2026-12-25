@@ -111,7 +111,8 @@ explains it.
 **Proposed**, following the CNCF note:
 
 - A reason refers to the Facts used by identifier, version and attribute. It
-  contains no value.
+  may also hold the values that decided the result. A confidential value is held in a
+  goldenport-core type that masks it in logs and other output.
 - The value becomes the derived Fact. Its grounds, which are the rule, its version and
   the Facts used, are taken from the Conclusion of the Determination. No second
   provenance structure is kept.
@@ -119,8 +120,8 @@ explains it.
 - A derived Fact is still withheld as a whole when a premise is hidden. For a
   Constraint or Guideline evaluated on request, such a user gets only the message.
   Neither answer shows that a hidden premise exists.
-- The details of a reason, with values looked up in the FactSpace version that was
-  used, go only to a user who can read every Fact used.
+- Masking protects logs and does not replace the permission check. The details of a
+  reason go only to a user who can read every Fact used.
 - The Rule Engine does not check permission. This component does, before it returns
   a reason.
 
@@ -160,7 +161,7 @@ through MCP.
 | --- | --- |
 | Whether RDF derivation is part of an SIE search or an operation of its own | CNCF P114-11 |
 | Form of the source-read contract, and who permits disclosing a conclusion without its premises | CNCF P114-11 and the owner |
-| How long a FactSpace version is kept, so that the values behind a reason can be looked up | Phase 1 |
+| How a triple and a derived Fact get their confidentiality class. Proposal for a derived Fact: the highest class among the Facts used | CNCF P114-04, Phase 1 |
 | Storage of the FactSpace, sharing between runtimes, and full or partial rebuild | Phase 1 |
 | Which requests compare the source versions before answering | Phase 1 |
 | A question about a past date, which needs a FactSpace for that date | Phase 1 |

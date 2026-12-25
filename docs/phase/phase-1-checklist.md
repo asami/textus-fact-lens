@@ -47,7 +47,7 @@ phase=[Phase 1](phase-1.md)
   does not exist.
 - [ ] A changed permission takes effect on the next request.
 - [ ] The details of a reason reach only a user who can read every Fact used. Another
-  user gets no sign of a hidden premise, and logs hold no Fact value.
+  user gets no sign of a hidden premise, and logs hold no confidential value.
 - [ ] Without an answer about read permission, the Fact is withheld.
 - [ ] Inference with a declared condition returns the condition and does not
   change the FactSpace.
