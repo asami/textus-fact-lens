@@ -38,3 +38,12 @@ receive different FactScenes from the same FactSpace.
 Textus Fact Lens is read-only. It has no operation that updates a source, and it
 does not edit or approve rules. Conclusions of generative AI are not Facts and do
 not enter the FactSpace.
+
+## Documents
+
+- [FactSpace and FactScene](docs/notes/fact-space-and-fact-scene.md): design
+  note, with what is decided, proposed and open.
+- [Development strategy](docs/strategy/textus-fact-lens-development-strategy.md)
+  and [Phase 1](docs/phase/phase-1.md): plan. Phase 1 has not started.
+- [Why a separate component provides FactScenes](docs/journal/2026/12/2026-12-25-fact-lens-establishment.md):
+  design rationale.
