@@ -32,7 +32,7 @@ phase=[Phase 1](phase-1.md)
 
 - [ ] The same snapshot, rules and definitions produce the same Facts.
 - [ ] A rule derives a Fact, and its grounds are the rule, its version and the Facts
-  used in the reason.
+  used, taken from the Metadata of the evaluation result.
 - [ ] Data and derived Facts are distinguishable for each attribute.
 - [ ] An Idea that fails the common criteria yields neither a Fact nor a
   derivation.

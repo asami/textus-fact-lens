@@ -103,15 +103,16 @@ narrowing.
 
 ## Reasons and grounds
 
-**Decided:** every rule Function gives a reason for its result, including a
-Constraint or Guideline that is false.
+**Decided:** every rule evaluation gives a reason, including a Constraint or
+Guideline that is false. The value of the Function and the Metadata are separate: the
+reason is in the Metadata of the evaluation result, not in the value.
 
 **Proposed**, following the CNCF note:
 
 - A reason refers to the Facts used by identifier, version and attribute. It
   contains no value.
-- The grounds of a derived Fact are the rule, its version and the Facts used in the
-  reason. No second provenance structure is kept.
+- The value becomes the derived Fact. Its grounds, which are the rule, its version and
+  the Facts used, are taken from the Metadata of the evaluation result. No second provenance structure is kept.
 - A derived Fact is still withheld as a whole when a premise is hidden. For a
   Constraint or Guideline evaluated on request, such a user gets only the message.
   Neither answer shows that a hidden premise exists.
