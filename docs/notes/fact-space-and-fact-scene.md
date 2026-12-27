@@ -87,6 +87,22 @@ It also has to be rebuilt when a validity period starts or ends, even if no
 source changed. While the IdeaSpace is newer than the FactSpace, the older
 version is used and marked as waiting for a rebuild.
 
+### Ideas before and after approval of their meaning
+
+The owner sees a need both for using Ideas for Information before their meaning is approved
+and for not using them (2026-12-27). **Proposed**, shared with goldenport-cncf PR 8:
+
+- The state of an Idea is one of the common criteria. The default is approved only.
+  Exploration can choose to include Ideas before approval.
+- Each choice has its own FactSpace, and a request for a FactScene selects one. Filtering
+  one mixed FactSpace afterwards is not enough, because a calculation, a condition over all
+  values or an unknown result can change with the Ideas that were included.
+- A FactSpace that includes Ideas before approval is built only where it is configured.
+- A Fact carries the state of its premises. A derived Fact counts as approved only when
+  every premise is approved. The FactScene names the choice it was made from.
+
+### Rule evaluation
+
 **Decided** for the rule evaluation in step 5:
 
 - An object enters as a copy that does not change during evaluation.
@@ -175,6 +191,7 @@ through MCP.
 | Whether RDF derivation is part of an SIE search or an operation of its own | CNCF P114-11 |
 | Form of the source-read contract, and who permits disclosing a conclusion without its premises | CNCF P114-11 and the owner |
 | How a triple and a derived Fact get their confidentiality class. Proposal for a derived Fact: the highest class among the Facts used | CNCF P114-04, Phase 1 |
+| Whether the proposal on Ideas before and after approval of their meaning is accepted, and who may request Facts that include those before approval | The owner, CNCF P114-11.h, Phase 1 |
 | Storage of the FactSpace, sharing between runtimes, and full or partial rebuild | Phase 1 |
 | Which requests compare the source versions before answering | Phase 1 |
 | A question about a past date, which needs a FactSpace for that date | Phase 1 |

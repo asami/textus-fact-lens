@@ -16,6 +16,8 @@ phase=[Phase 1](phase-1.md)
   with a reason.
 - [ ] Common criteria, version, rebuild, failure and lag behind the IdeaSpace
   specified.
+- [ ] Use of Ideas before approval of their meaning specified, with the default and the
+  way to select a FactSpace.
 - [ ] FactScene parameters, form, limits and term names specified.
 - [ ] Disclosure specified for data, derived Facts, unknown results and dynamic
   inference.
@@ -35,6 +37,9 @@ phase=[Phase 1](phase-1.md)
   used, taken from the Conclusion of the Determination.
 - [ ] A derived result is a triple unless the rule declares a Value Object.
 - [ ] Data and derived Facts are distinguishable for each attribute.
+- [ ] The default FactSpace contains nothing from an Idea whose meaning is not approved. If
+  another is configured, its Facts carry the state, and a derived Fact with such a premise
+  is not approved.
 - [ ] An Idea that fails the common criteria yields neither a Fact nor a
   derivation.
 - [ ] A failed build leaves the previous version in use and is reported.
