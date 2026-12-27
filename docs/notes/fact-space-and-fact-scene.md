@@ -8,13 +8,15 @@ Rationale: [Why a separate component provides FactScenes](../journal/2026/12/202
 Textus Fact Lens turns joined knowledge into input for reasoning. It builds a
 FactSpace from the IdeaSpace, lets rules extend the Facts, and provides the part
 that suits one user and purpose as a FactScene through MCP. This note describes
-the design. Content is marked **Decided** (by the owner), **Proposed** or
+the design. Of the three stages Information, Idea and Fact, this component provides the
+last, and `textus-knowledge-workbench` is where people confirm the first. Content is marked **Decided** (by the owner), **Proposed** or
 **Open**. Nothing is implemented.
 
 ## Terms
 
 | Term | Meaning | Owner |
 | --- | --- | --- |
+| Information | Knowledge that a person has confirmed and registered through the Workbench | `textus-knowledge-workbench`; CNCF stores it |
 | Idea | The abstraction over Information, BoK terms and Entities | The owner of each source |
 | IdeaSpace | The whole of the joined Ideas | Textus SIE |
 | Fact | The basic unit of meaning that the Rule Engine handles: an object, or a term/predicate/term triple | The Rule Engine contract in CNCF |
@@ -22,7 +24,8 @@ the design. Content is marked **Decided** (by the owner), **Proposed** or
 | FactScene | The Facts selected for a user context and parameters such as interests | Textus Fact Lens |
 
 A Fact is either data or derived. A conclusion of generative AI is not a Fact.
-It is unconfirmed AI explicit knowledge.
+It is unconfirmed AI explicit knowledge. Once a person confirms it in the Workbench and it
+is registered as Information, it becomes an Idea and can return as a Fact.
 
 ## Flow
 
@@ -54,6 +57,7 @@ common criteria --> Facts --> Rule Engine (CNCF) --> derived Facts
 
 | Component | Responsibility |
 | --- | --- |
+| `textus-knowledge-workbench` | Candidates, and the approval, registration and revision of Information |
 | Textus SIE | Joins and searches Ideas, and connects RDF information to derive new Facts. It does not use the Rule Engine |
 | CNCF | Rule Engine, Operations, Events, Jobs, MCP publication, and the contracts between the components |
 | Component that owns a source | The authoritative data |

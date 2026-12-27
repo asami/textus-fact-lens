@@ -8,7 +8,8 @@ updated_at=2026-12-25
 
 Textus Fact Lens provides Facts as input for reasoning. It builds a FactSpace
 from the IdeaSpace of Textus SIE, extends it with rules, and provides a FactScene
-for a user context through MCP.
+for a user context through MCP. Of the three stages Information, Idea and Fact, it covers
+the last. People confirm Information in Textus Knowledge Workbench.
 
 Current execution state belongs in `docs/phase/`. This strategy gives the
 direction and the order of Phases.
@@ -36,7 +37,7 @@ direction and the order of Phases.
 | Textus BoK | Owns terms. They arrive through SIE; there is no direct dependency |
 | Components with Entities or rules | Own sources, read decisions and the standard rule model |
 | Textus AI | Executes generative AI. It receives a FactScene as input and does not own it |
-| Textus Knowledge Workbench | Receives conclusions as Candidates through its own operations. This component does not call it |
+| Textus Knowledge Workbench | Is where people confirm Information, which reaches this component as Ideas. Receives conclusions as Candidates through its own operations. This component does not call it |
 
 ## Phase Overview
 
