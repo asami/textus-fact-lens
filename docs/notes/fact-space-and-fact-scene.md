@@ -98,6 +98,8 @@ and for not using them (2026-12-27). **Proposed**, shared with goldenport-cncf P
   one mixed FactSpace afterwards is not enough, because a calculation, a condition over all
   values or an unknown result can change with the Ideas that were included.
 - A FactSpace that includes Ideas before approval is built only where it is configured.
+- Whether Ideas before approval may include candidates for a meaning that no person has
+  confirmed is **open**.
 - A Fact carries the state of its premises. A derived Fact counts as approved only when
   every premise is approved. The FactScene names the choice it was made from.
 
