@@ -83,6 +83,14 @@ It also has to be rebuilt when a validity period starts or ends, even if no
 source changed. While the IdeaSpace is newer than the FactSpace, the older
 version is used and marked as waiting for a rebuild.
 
+**Decided** for the rule evaluation in step 5:
+
+- An object enters as a copy that does not change during evaluation.
+- A derived result is a triple by default.
+- An association with several values needs an explicit quantifier, all or any, in the rule.
+- The engine evaluates the standard rule model directly. There is no separate
+  InferenceEngine to call.
+
 ## Making a FactScene
 
 **Proposed**
@@ -136,7 +144,7 @@ the Rule Engine runs, because the RDF derivation is already in the FactSpace.
 ## Unknown
 
 **Decided:** when an attribute that a rule needs is missing or conflicting, the
-result is unknown, kept apart from not matched.
+result is unknown, kept apart from not matched. A Constraint stops processing on unknown.
 
 **Proposed:** a FactScene reports unknown with the missing attributes, unless
 naming them would reveal content the user may not read. Refusal, unknown and

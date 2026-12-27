@@ -33,6 +33,7 @@ phase=[Phase 1](phase-1.md)
 - [ ] The same snapshot, rules and definitions produce the same Facts.
 - [ ] A rule derives a Fact, and its grounds are the rule, its version and the Facts
   used, taken from the Conclusion of the Determination.
+- [ ] A derived result is a triple unless the rule declares a Value Object.
 - [ ] Data and derived Facts are distinguishable for each attribute.
 - [ ] An Idea that fails the common criteria yields neither a Fact nor a
   derivation.
