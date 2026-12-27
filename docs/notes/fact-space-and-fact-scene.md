@@ -90,7 +90,13 @@ version is used and marked as waiting for a rebuild.
 ### Ideas before and after approval of their meaning
 
 The owner sees a need both for using Ideas for Information before their meaning is approved
-and for not using them (2026-12-27). **Proposed**, shared with goldenport-cncf PR 8:
+and for not using them (2026-12-27).
+
+**Decided** (2026-12-28 JST): an Idea before approval holds only the content of the
+registered Information. A candidate for its meaning that no person has confirmed does not
+reach a Fact.
+
+**Proposed**, shared with goldenport-cncf PR 8:
 
 - The state of an Idea is one of the common criteria. The default is approved only.
   Exploration can choose to include Ideas before approval.
@@ -98,8 +104,6 @@ and for not using them (2026-12-27). **Proposed**, shared with goldenport-cncf P
   one mixed FactSpace afterwards is not enough, because a calculation, a condition over all
   values or an unknown result can change with the Ideas that were included.
 - A FactSpace that includes Ideas before approval is built only where it is configured.
-- Whether Ideas before approval may include candidates for a meaning that no person has
-  confirmed is **open**.
 - A Fact carries the state of its premises. A derived Fact counts as approved only when
   every premise is approved. The FactScene names the choice it was made from.
 
