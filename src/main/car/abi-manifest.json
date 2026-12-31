@@ -1,0 +1,320 @@
+{
+  "format" : "cozy.car.abi-manifest.v2",
+  "component" : {
+    "namespace" : "org.simplemodeling.textus",
+    "id" : "FactLens",
+    "version" : "0.1.0"
+  },
+  "abi" : {
+    "version" : 1,
+    "exports" : {
+      "components" : [ {
+        "namespace" : "org.simplemodeling.textus",
+        "id" : "FactLens"
+      } ],
+      "services" : [ {
+        "name" : "FactScene"
+      } ],
+      "operations" : [ {
+        "service" : "FactScene",
+        "name" : "searchFacts",
+        "kind" : "QUERY",
+        "input" : "FactSearchRequest",
+        "output" : "FactSearchResponse"
+      }, {
+        "service" : "FactScene",
+        "name" : "getFact",
+        "kind" : "QUERY",
+        "input" : "FactDetailRequest",
+        "output" : "FactDetailResponse"
+      }, {
+        "service" : "FactScene",
+        "name" : "explainFact",
+        "kind" : "QUERY",
+        "input" : "FactExplanationRequest",
+        "output" : "FactExplanationResponse"
+      } ],
+      "types" : [ {
+        "name" : "FactSearchRequest",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "concept",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactDetailRequest",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "id",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "revision",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactExplanationRequest",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "id",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "revision",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactSearchResponse",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "items",
+          "type" : "FactSelection",
+          "multiplicity" : "*",
+          "required" : false
+        } ]
+      }, {
+        "name" : "FactSelection",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "id",
+          "type" : "SurveySelectionId",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "revision",
+          "type" : "FactSceneRevision",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "edition_id",
+          "type" : "SurveyEditionId",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "publication_year",
+          "type" : "int",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactDetailResponse",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "id",
+          "type" : "SurveySelectionId",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "revision",
+          "type" : "FactSceneRevision",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "edition_id",
+          "type" : "SurveyEditionId",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "publication_year",
+          "type" : "int",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "status",
+          "type" : "FactLookupStatus",
+          "multiplicity" : "?",
+          "required" : false
+        } ]
+      }, {
+        "name" : "FactExplanationResponse",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "id",
+          "type" : "SurveySelectionId",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "revision",
+          "type" : "FactSceneRevision",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "concept_id",
+          "type" : "SurveyConceptId",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "rule",
+          "type" : "SurveyRuleId",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "rule_version",
+          "type" : "SurveyRuleVersion",
+          "multiplicity" : "?",
+          "required" : false
+        }, {
+          "name" : "premises",
+          "type" : "FactPremise",
+          "multiplicity" : "*",
+          "required" : false
+        }, {
+          "name" : "supports",
+          "type" : "FactSupport",
+          "multiplicity" : "*",
+          "required" : false
+        }, {
+          "name" : "status",
+          "type" : "FactLookupStatus",
+          "multiplicity" : "?",
+          "required" : false
+        } ]
+      }, {
+        "name" : "FactSupport",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "premises",
+          "type" : "FactPremise",
+          "multiplicity" : "+",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactPremise",
+        "kind" : "value",
+        "fields" : [ {
+          "name" : "fact_id",
+          "type" : "SurveyPremiseId",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "record_id",
+          "type" : "SurveySourceRecordId",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "revision",
+          "type" : "long",
+          "multiplicity" : "1",
+          "required" : true
+        }, {
+          "name" : "passage",
+          "type" : "SurveyPassage",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveySelectionId",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactSceneRevision",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveyEditionId",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveyConceptId",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveyRuleId",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveyRuleVersion",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveyPremiseId",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveySourceRecordId",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "SurveyPassage",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      }, {
+        "name" : "FactLookupStatus",
+        "kind" : "datatype",
+        "fields" : [ {
+          "name" : "value",
+          "type" : "string",
+          "multiplicity" : "1",
+          "required" : true
+        } ]
+      } ],
+      "entities" : [ ]
+    },
+    "dependencies" : [ {
+      "namespace" : "org.simplemodeling.textus",
+      "id" : "Bok",
+      "abiRange" : "[0.1.1,0.2.0)"
+    }, {
+      "namespace" : "org.simplemodeling.textus",
+      "id" : "SemanticIntegrationEngine",
+      "abiRange" : "[0.2.0,0.3.0)"
+    }, {
+      "namespace" : "org.simplemodeling.textus",
+      "id" : "KnowledgeWorkbench",
+      "abiRange" : "[0.1.1,0.2.0)"
+    } ]
+  }
+}

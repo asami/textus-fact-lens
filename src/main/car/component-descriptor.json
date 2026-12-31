@@ -1,0 +1,22 @@
+{
+  "schemaVersion" : 3,
+  "component" : {
+    "namespace" : "org.simplemodeling.textus",
+    "id" : "FactLens",
+    "version" : "0.1.0"
+  },
+  "entities" : [ ],
+  "extensions" : {
+    "artifact" : "textus-fact-lens",
+    "boundedContext" : "fact-lens",
+    "domain" : "knowledge",
+    "generatedClass" : "FactLensComponent",
+    "id" : "FactLens",
+    "jvmPackage" : "org.simplemodeling.textus.factlens",
+    "namespace" : "org.simplemodeling.textus",
+    "organization" : "org.simplemodeling.textus",
+    "path" : "fact-lens",
+    "qualifiedIdentity" : "org.simplemodeling.textus.FactLens"
+  },
+  "config" : { }
+}
