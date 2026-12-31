@@ -21,6 +21,11 @@ first. Then add approved Information from Textus Knowledge Workbench
 through SIE and reuse the same MCP operations. CNCF supplies the runtime
 and inference SPI throughout.
 
+Phase 2 targets a real Drools provider behind CNCF's InferenceEngine SPI.
+Compare it with the built-in engine on the same claims and demonstrate
+how a correction changes the conclusion. See the
+[provider plan](docs/journal/fact-lens-pilot.md#drools-integration).
+
 The first pilot asks which BoK entries match a term, in which sense and
 on what evidence. The second asks “Which publications before 1945 contain a chapter
 about tides?” A reader can follow the answer to the exact edition, source
@@ -58,12 +63,33 @@ IdeaSpace (SIE) --> FactSpace --> FactScene --> MCP --> generative AI, applicati
 The user context includes authentication and authorization, so two users can
 receive different FactScenes from the same FactSpace.
 
+## Choosing a knowledge read
+
+Applications can use the enabled MCP tools independently. Use SIE as the
+shared retrieval layer behind Fact Lens and for direct discovery.
+
+| Reader's question | Entry point | Result |
+| --- | --- | --- |
+| What does 潮汐 mean here? | BoK `searchTerms`, `explainTerm` | Curated sense, definition and source edition |
+| Which passages might discuss tides? | SIE `SemanticRetrieval.query` | Ranked passages and available RDF concepts |
+| What context is linked to this edition? | SIE `SemanticRetrieval.explain` | Context for an entity type and ID |
+| Which editions qualify, and why? | Fact Lens `searchFacts`, `getFact`, `explainFact` | Authorized claims, premises and versioned rules for the tides survey |
+
+Use Workbench's component operation `Information.getInformation` to confirm
+the approved record and revision. The pilot requires no Workbench MCP tool.
+See the [SIE integration decisions](docs/journal/fact-lens-pilot.md#sie-retrieval-contract).
+
+The [Fact Lens reference](src/main/car/manual/index.md) documents the three
+operations. Build the CAR with JDK 17 or later and `sbt --batch cozyBuildCAR`.
+
 ## Responsibilities
 
 | Component | Responsibility |
 | --- | --- |
 | Textus Fact Lens | Builds the FactSpace, makes FactScenes, and provides them through MCP |
-| Textus SIE | Builds and searches the IdeaSpace, and connects RDF information to derive new Facts |
+| Textus BoK | Owns vocabulary, exact term resolution and source editions |
+| Textus SIE | Federates sources and retrieves candidates. The target IdeaSpace adds attributable links and semantic entailment across sources. |
+| Textus Knowledge Workbench | Admits and serves canonical Information and its revisions |
 | Cloud Native Component Framework (CNCF) | Provides the Rule Engine and the runtime that the component runs on |
 | Owner of each source | Keeps the authoritative data and corrects it |
 

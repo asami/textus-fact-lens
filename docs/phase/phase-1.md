@@ -31,6 +31,10 @@ query and explain for broader discovery without assuming they see this dataset.
 Map identity, generation, locator, permission and completeness to actual fields.
 Give each gap an owning component, failing example and expected response.
 
+Replay the [SIE retrieval contract](../journal/fact-lens-pilot.md#sie-retrieval-contract)
+using a known term, an entity and a missing ID. Compare generic and scoped
+results with the same limit. Check tool exposure and read-only behavior.
+
 ### P01-03 — Build the component
 
 Use project.yaml and CML to generate a Textus CAR with Cozy. Select released dependencies compatible with the CNCF baseline at implementation time and record versions. Model Fact, scoped claim, source assertion, derivation and scene context as typed values. Support typed triples and identified relation objects. Keep source revision, verification scope and verifier distinct from derivation kind. Use Record or JSON at adapters.

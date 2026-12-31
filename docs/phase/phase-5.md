@@ -32,12 +32,22 @@ direct assertions with RDF evidence sharing the same source. Use a
 versioned Book to Publication entailment from SIE and apply the survey
 rule for publication before 1945 through CNCF.
 
+Run the same survey with the Phase 2 Drools provider and the built-in
+reference. Compare the selected editions and the grounds visible to
+each reader before and after correction.
+
 ### P05-03 — Qualify the extended architecture
 
 Trace searchFacts → getFact → explainFact to the approved record, exact
 passage, term and applicable rule. Repeat after a correction, withdrawal,
 permission change and restart. Replay Phase 4 with both sources installed.
 Document common retrieval requirements and source-specific differences.
+Trace one BoK concept through a chapter assertion to its edition Entity.
+Compare generic SIE discovery, scoped dataset reads and Workbench readback.
+Record where each identity, link, permission and revision was established.
+Run direct SIE and Fact Lens reads under both user contexts. Send gaps to
+the owners in the [architecture journal](../journal/fact-lens-pilot.md#target-ideaspace-and-owner-handoffs)
+and repeat the failing query after integration.
 
 ## Closure
 

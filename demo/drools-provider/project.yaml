@@ -1,0 +1,32 @@
+project:
+  namespace: org.simplemodeling.textus
+  id: FactLensDroolsPrototype
+  name: textus-fact-lens-drools-prototype
+  title: Fact Lens Drools Provider Prototype
+  kind: car
+  scalaPackage: org.simplemodeling.textus.factlens.drools
+  component:
+    name: FactLensDroolsPrototype
+    className: DroolsProviderComponent
+    version: 0.1.0-SNAPSHOT
+
+build:
+  scalaVersion: "3.3.8"
+  cozyVersion: "0.3.9"
+  dependencies:
+    compile:
+      - "org.goldenport::goldenport-cncf:0.5.11"
+      - "org.drools:drools-engine:10.1.0"
+      - "org.drools:drools-xml-support:10.1.0"
+
+packaging:
+  kind: car
+  car:
+    manifest_metadata:
+      boundedContext: fact-lens
+      domain: knowledge
+    runtime:
+      cncf:
+        minimum: "0.5.11"
+        tested:
+          - "0.5.11"

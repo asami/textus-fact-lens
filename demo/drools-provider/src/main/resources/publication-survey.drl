@@ -1,0 +1,15 @@
+package org.simplemodeling.textus.factlens.drools.rules;
+
+import org.simplemodeling.textus.factlens.drools.SurveyFacts.Chapter;
+import org.simplemodeling.textus.factlens.drools.SurveyFacts.Year;
+import org.simplemodeling.textus.factlens.drools.SurveyFacts.Selection;
+import org.simplemodeling.textus.factlens.drools.SurveyFacts.Match;
+
+rule "edition-before-1945"
+when
+    Chapter(topic() == "潮汐", $chapter : id())
+    Year(value() < 1945, $year : id())
+then
+    insertLogical(new Selection($chapter));
+    insertLogical(new Match($chapter, $year));
+end
