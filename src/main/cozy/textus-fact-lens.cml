@@ -1,0 +1,280 @@
+# COMPONENT
+
+## FactLens
+
+### PACKAGE
+
+org.simplemodeling.textus.factlens
+
+### DESCRIPTION
+
+Selects editions for the tides publication survey from current BoK, SIE and Workbench evidence. Presents claims and evidence visible to the authenticated reader.
+
+# SERVICE
+
+## FactScene
+
+### DESCRIPTION
+
+Read the current publication survey and trace each selection to its rule and evidence.
+
+### OPERATION
+
+#### searchFacts
+
+##### TYPE
+
+QUERY
+
+##### INPUT
+
+###### TYPE
+
+FactSearchRequest
+
+##### OUTPUT
+
+###### TYPE
+
+FactSearchResponse
+
+##### DESCRIPTION
+
+List visible selections for 潮汐. The result has an empty items list when there is no visible selection or the requested concept is unsupported.
+
+#### getFact
+
+##### TYPE
+
+QUERY
+
+##### INPUT
+
+###### TYPE
+
+FactDetailRequest
+
+##### OUTPUT
+
+###### TYPE
+
+FactDetailResponse
+
+##### DESCRIPTION
+
+Return the visible selection for its exact ID and revision. An absent, obsolete or inaccessible selection returns status not-found.
+
+#### explainFact
+
+##### TYPE
+
+QUERY
+
+##### INPUT
+
+###### TYPE
+
+FactExplanationRequest
+
+##### OUTPUT
+
+###### TYPE
+
+FactExplanationResponse
+
+##### DESCRIPTION
+
+Return the rule and reader-visible evidence for an exact selection revision. Rule version 2 also returns each independent set of supporting premises. An absent, obsolete or inaccessible selection returns status not-found.
+
+# QUERY
+
+## FactSearchRequest
+
+- input-kind :: QUERY
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| concept | string | 1 |
+
+## FactDetailRequest
+
+- input-kind :: QUERY
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| id | string | 1 |
+| revision | string | 1 |
+
+## FactExplanationRequest
+
+- input-kind :: QUERY
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| id | string | 1 |
+| revision | string | 1 |
+
+# VALUE
+
+## FactSearchResponse
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| items | FactSelection | * |
+
+## FactSelection
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| id | SurveySelectionId | 1 |
+| revision | FactSceneRevision | 1 |
+| edition_id | SurveyEditionId | 1 |
+| publication_year | int | 1 |
+
+## FactDetailResponse
+
+### DESCRIPTION
+
+The selection fields are present together on success. A miss has only status.
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| id | SurveySelectionId | ? |
+| revision | FactSceneRevision | ? |
+| edition_id | SurveyEditionId | ? |
+| publication_year | int | ? |
+| status | FactLookupStatus | ? |
+
+## FactExplanationResponse
+
+### DESCRIPTION
+
+On success, includes the current selection identity, concept, rule, and
+premises. Independent support groups are present for rule version 2.
+A miss has only status.
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| id | SurveySelectionId | ? |
+| revision | FactSceneRevision | ? |
+| concept_id | SurveyConceptId | ? |
+| rule | SurveyRuleId | ? |
+| rule_version | SurveyRuleVersion | ? |
+| premises | FactPremise | * |
+| supports | FactSupport | * |
+| status | FactLookupStatus | ? |
+
+## FactSupport
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| premises | FactPremise | + |
+
+## FactPremise
+
+### ATTRIBUTE
+
+| name | type | multiplicity |
+|------|------|--------------|
+| fact_id | SurveyPremiseId | 1 |
+| record_id | SurveySourceRecordId | 1 |
+| revision | long | 1 |
+| passage | SurveyPassage | 1 |
+
+# DATATYPE
+
+## SurveySelectionId
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## FactSceneRevision
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveyEditionId
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveyConceptId
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveyRuleId
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveyRuleVersion
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveyPremiseId
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveySourceRecordId
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## SurveyPassage
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
+
+## FactLookupStatus
+
+### ATTRIBUTE
+
+| name | type | multiplicity | min-length |
+|------|------|--------------|------------|
+| value | string | 1 | 1 |
