@@ -34,13 +34,21 @@ object PublicationSurvey {
   def infer(engine: InferenceEngine, edition: Edition)(using ExecutionContext): Option[Selection] =
     _infer(engine, edition, _rule_set, _year_before_cutoff(FactId(s"${edition.id}:year")), None)
 
-  def inferWithIndependentYear(engine: InferenceEngine, edition: Edition, independent: Option[SourceFact])
-      (using ExecutionContext): Option[Selection] = {
-    val predicate = RuleExpression.Or(
-      _year_before_cutoff(FactId(s"${edition.id}:year")),
-      _year_before_cutoff(FactId(s"${edition.id}:year:independent"))
-    )
-    _infer(engine, edition, _independent_rule_set, predicate, independent)
+  def inferWithIndependentYear(engine: InferenceEngine, edition: Edition, independent: Option[SourceFact],
+      separateDerivations: Boolean)(using ExecutionContext): Option[Selection] = {
+    if (separateDerivations) {
+      // The built-in evaluator requires every referenced fact and returns one proof per derivation.
+      val selections = (edition.year.toVector ++ independent).flatMap { source =>
+        _infer(engine, edition.copy(year = Some(source)), _independent_rule_set, _year_before_cutoff(source.fact.id), None)
+      }
+      selections.headOption.map(_.copy(supports = selections.flatMap(_.supports)))
+    } else {
+      val predicate = RuleExpression.Or(
+        _year_before_cutoff(FactId(s"${edition.id}:year")),
+        _year_before_cutoff(FactId(s"${edition.id}:year:independent"))
+      )
+      _infer(engine, edition, _independent_rule_set, predicate, independent)
+    }
   }
 
   private def _infer(engine: InferenceEngine, edition: Edition, rules: RuleSet,

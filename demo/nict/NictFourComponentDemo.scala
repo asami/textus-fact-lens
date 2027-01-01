@@ -81,7 +81,28 @@ object NictFourComponentDemo {
   private val _recorrection_evidence = "nict-recorrected-colophon-B"
   private val _instant = Instant.parse("2026-12-29T00:00:00Z")
 
-  def main(args: Array[String]): Unit = run(args, None)
+  def main(args: Array[String]): Unit = {
+    if (args.headOption.contains("visibility")) _run_builtin_visibility(args.tail)
+    else run(args, None)
+  }
+
+  private def _run_builtin_visibility(args: Array[String]): Unit = {
+    val Fixture(root, bokroot, ids, config) = _fixture(args, None, builtinVisibility = true)
+    val readers = new NictMcpHttp.Readers
+    _with_subsystem(config) { subsystem =>
+      _verify_provider(subsystem, None)
+      NictMcpHttp.rehearse(subsystem, readers) { http =>
+        _record_readiness(root, http)
+        _rehearse_revocation(subsystem, bokroot, readers, http.asReader(readers.auditorToken),
+          http.asReader(readers.readerToken), ids, ColophonAccessChange.CorrectWhileRevokedThenRestore)
+      }
+    }
+    Files.writeString(root.resolve("run-result.json"), Json.obj(
+      "runDirectory" -> Json.fromString(root.toString), "readiness" -> Json.True,
+      "inferenceEngine" -> Json.fromString("builtin"), "visibilityChanges" -> Json.True,
+      "cleanup" -> Json.True, "terminal" -> Json.fromString("terminal")
+    ).noSpaces)
+  }
 
   def run(args: Array[String], provider: Option[InferenceProvider]): Unit = {
     val Fixture(root, bokroot, ids, config) = _fixture(args, provider)
@@ -450,13 +471,14 @@ object NictFourComponentDemo {
     } finally owner.close()
   }
 
-  private def _fixture(args: Array[String], provider: Option[InferenceProvider], prepareRecorrection: Boolean = false): Fixture = {
+  private def _fixture(args: Array[String], provider: Option[InferenceProvider], prepareRecorrection: Boolean = false,
+      builtinVisibility: Boolean = false): Fixture = {
     require(args.length == 7, "Expected a working directory and CARs for Fact Lens, BoK, SIE, Scraper, Workbench and Lake")
     val root = Path.of(args.head).toRealPath()
     val bokroot = Files.createDirectory(root.resolve("bok"))
     _write_bok_fixture(bokroot)
     val independent = Option.when(provider.exists(_.mode.contains("support-rehearsal")))(_entity_id("information"))
-    val visibility = provider.exists(_.mode.contains("visibility-rehearsal"))
+    val visibility = builtinVisibility || provider.exists(_.mode.contains("visibility-rehearsal"))
     val ids = InformationIds(_entity_id("information"), _entity_id("information"), _entity_id("information"),
       independent, visibility, Option.when(prepareRecorrection)(_entity_id("information")))
     _write_assembly(root, bokroot, ids, provider, _fact_lens_version(Path.of(args(1))))

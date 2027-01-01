@@ -9,7 +9,7 @@ import org.goldenport.cncf.config.ComponentConfigurationKey
 import org.goldenport.cncf.context.ExecutionContext
 import org.goldenport.cncf.rule.{Fact, FactId, FactName, RuleFactValue}
 import org.goldenport.cncf.security.SecuritySubject
-import org.goldenport.cncf.spi.{SpiProvider, SpiProviderComponent, SpiSelection}
+import org.goldenport.cncf.spi.{ComponentSelector, SpiProvider, SpiProviderComponent, SpiSelection, SpiSocketRef}
 import org.goldenport.cncf.spi.rule.engine.{BuiltinInferenceEngineProvider, InferenceEngine, InferenceEngineSocket}
 import org.goldenport.cncf.subsystem.Subsystem
 import org.goldenport.protocol.{Property, Protocol, Request}
@@ -82,7 +82,11 @@ object FactLensRuntime {
                 component_configuration(_workbench_bindings).TAKE.value.getOrElse(
                   throw new IllegalStateException("Missing private Workbench bindings"))
               }
-              val (revision, concept, facts) = _read_scene(subsystem, owner.inferenceEngine, bindings, publicYear)
+              val instance = owner.instanceMetadata.map(_.instance).orElse(owner.coreOption.map(_.instanceId.instance))
+              val socket = SpiSocketRef(componentName, owner.spiSocketName, owner.spiContract.name, instance)
+              val (revision, concept, facts) = _read_scene(subsystem, owner.inferenceEngine, bindings, publicYear,
+                subsystem.componentApiResolver.resolveBinding(owner.spiContract, ComponentSelector(), Some(socket))
+                  .TAKE.selection.engine.contains("builtin"))
               operationname match {
                 case "searchFacts" => Record.data("items" -> facts.map(_summary(_, revision)))
                 case _ =>
@@ -105,7 +109,8 @@ object FactLensRuntime {
     if (operationname == "searchFacts") Record.data("items" -> Vector.empty[Record])
     else Record.data("status" -> "not-found")
 
-  private def _read_scene(subsystem: Subsystem, engine: InferenceEngine, bindings: Option[String], publicYear: Boolean)
+  private def _read_scene(subsystem: Subsystem, engine: InferenceEngine, bindings: Option[String], publicYear: Boolean,
+      separateDerivations: => Boolean)
       (using context: ExecutionContext): (String, String, Vector[PublicationSurvey.Selection]) = {
     val generation = _generation(subsystem)
     val generationbindings = bindings.map { json =>
@@ -127,6 +132,7 @@ object FactLensRuntime {
       Indexed(candidate, metadata.downField("domain"))
     }
     val (bibliography, chapters) = indexed.partition(_.isPublicYear)
+    lazy val separate = separateDerivations
     val selected = chapters.flatMap { chapter =>
       val domain = chapter.domain
       Option.when(_string(domain, "conceptId") == concept) {
@@ -144,7 +150,7 @@ object FactLensRuntime {
           }
           val public = _public_year(bibliography, editionid, concept, generation, secondaryId)
           PublicationSurvey.inferWithIndependentYear(engine,
-            PublicationSurvey.Edition(editionid, topicfact, primary), public)
+            PublicationSurvey.Edition(editionid, topicfact, primary), public, separate)
         } else {
           val reference = generationbindings.get.downField(editionid)
           val years = reference.downField("yearSources")
@@ -154,7 +160,7 @@ object FactLensRuntime {
             val second = Option.when(independent.succeeded)(_year_source(subsystem, editionid, independent, secondaryId))
             require(second.forall(_.recordId != primary.recordId), "Independent year evidence must use a different record")
             PublicationSurvey.inferWithIndependentYear(engine,
-              PublicationSurvey.Edition(editionid, topicfact, Some(primary)), second)
+              PublicationSurvey.Edition(editionid, topicfact, Some(primary)), second, separate)
           } else {
             val year = _year_source(subsystem, editionid, reference, primaryId)
             PublicationSurvey.infer(engine, PublicationSurvey.Edition(editionid, topicfact, Some(year)))
