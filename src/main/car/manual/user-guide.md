@@ -12,7 +12,7 @@ a missing, stale or denied Workbench binding fails the request. When the host en
 bibliography indexed in the SIE dataset.
 
 The ingress must dispatch component operations with the authenticated reader's
-execution context. The default HTTP `/mcp` in CNCF 0.5.12 does not forward
+execution context. The default HTTP `/mcp` in CNCF 1.0.0 does not forward
 that context to tool calls. The NICT rehearsal supplies a local authenticated
 HTTP ingress for these checks. Hosts can also invoke the component operations
 directly using an authenticated execution context.

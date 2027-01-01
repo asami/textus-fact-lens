@@ -3,7 +3,7 @@
   "component" : {
     "namespace" : "org.simplemodeling.textus",
     "id" : "FactLens",
-    "version" : "0.1.0"
+    "version" : "1.0.0"
   },
   "abi" : {
     "version" : 1,
@@ -306,15 +306,15 @@
     "dependencies" : [ {
       "namespace" : "org.simplemodeling.textus",
       "id" : "Bok",
-      "abiRange" : "[0.1.1,0.2.0)"
+      "abiRange" : "[1.0.0,2.0.0)"
     }, {
       "namespace" : "org.simplemodeling.textus",
       "id" : "SemanticIntegrationEngine",
-      "abiRange" : "[0.2.0,0.3.0)"
+      "abiRange" : "[1.0.0,2.0.0)"
     }, {
       "namespace" : "org.simplemodeling.textus",
       "id" : "KnowledgeWorkbench",
-      "abiRange" : "[0.1.1,0.2.0)"
+      "abiRange" : "[1.0.0,2.0.0)"
     } ]
   }
 }

@@ -8,16 +8,16 @@ project:
   component:
     name: FactLens
     className: FactLensComponent
-    version: 0.1.0
+    version: 1.0.0
   summary: Builds reader-visible claims about editions from publication evidence.
   description: Resolves the tides survey with BoK, Semantic Integration Engine and Knowledge Workbench evidence and exposes search, detail and explanation through MCP.
 
 build:
-  scalaVersion: "3.3.8"
-  cozyVersion: "0.3.11"
+  scalaVersion: "3.9.0"
+  cozyVersion: "1.0.1"
   dependencies:
     compile:
-      - "org.goldenport::goldenport-cncf:0.5.12"
+      - "org.goldenport::goldenport-cncf:1.0.0"
 
 publication:
   source_manifest:
@@ -30,21 +30,21 @@ packaging:
       dependencies:
         - namespace: org.simplemodeling.textus
           id: Bok
-          abiRange: "[0.1.1,0.2.0)"
+          abiRange: "[1.0.0,2.0.0)"
         - namespace: org.simplemodeling.textus
           id: SemanticIntegrationEngine
-          abiRange: "[0.2.0,0.3.0)"
+          abiRange: "[1.0.0,2.0.0)"
         - namespace: org.simplemodeling.textus
           id: KnowledgeWorkbench
-          abiRange: "[0.1.1,0.2.0)"
+          abiRange: "[1.0.0,2.0.0)"
     manifest_metadata:
       boundedContext: fact-lens
       domain: knowledge
     runtime:
       cncf:
-        minimum: "0.5.12"
+        minimum: "1.0.0"
         tested:
-          - "0.5.12"
+          - "1.0.0"
 
 warehouse:
   repository_artifacts:

@@ -1176,11 +1176,11 @@ object NictFourComponentDemo {
       |version: 0.1.0
       |components:
       |  - {namespace: org.simplemodeling.textus, id: FactLens, version: $factLensVersion}
-      |  - {namespace: org.simplemodeling.textus, id: Bok, version: 0.1.1}
-      |  - {namespace: org.simplemodeling.textus, id: SemanticIntegrationEngine, version: 0.2.0}
-      |  - {namespace: org.simplemodeling.textus, id: Scraper, version: 0.1.4}
-      |  - {namespace: org.simplemodeling.textus, id: KnowledgeWorkbench, version: 0.1.1}
-      |  - {namespace: org.simplemodeling.textus, id: KnowledgeLake, version: 0.1.1}
+      |  - {namespace: org.simplemodeling.textus, id: Bok, version: 1.0.0}
+      |  - {namespace: org.simplemodeling.textus, id: SemanticIntegrationEngine, version: 1.0.0}
+      |  - {namespace: org.simplemodeling.textus, id: Scraper, version: 1.0.0}
+      |  - {namespace: org.simplemodeling.textus, id: KnowledgeWorkbench, version: 1.0.0}
+      |  - {namespace: org.simplemodeling.textus, id: KnowledgeLake, version: 1.0.0}
       |$extra
       |subsystemCapabilities:
       |  providers:

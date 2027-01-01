@@ -3,8 +3,8 @@ kind: car
 namespace: org.simplemodeling.textus
 id: FactLens
 artifactId: textus-fact-lens
-recommended: 0.1.0
-latestStable: 0.1.0
+recommended: 1.0.0
+latestStable: 1.0.0
 status: active
 aliases: []
 tags: []
@@ -25,3 +25,15 @@ versions:
     checksum:
       sha256: b4b47500df29ad098db3bf71da5f79bb29a3a50a069e800c66f1386872f07a67
     integrityKey: org.simplemodeling.textus:textus-fact-lens:0.1.0@sha256:b4b47500df29ad098db3bf71da5f79bb29a3a50a069e800c66f1386872f07a67
+  - version: 1.0.0
+    channel: stable
+    status: active
+    component: org.simplemodeling.textus.FactLens
+    publishedAt: 2027-01-01T14:03:42.30263+09:00
+    file: repository/car/org/simplemodeling/textus/textus-fact-lens/1.0.0/textus-fact-lens-1.0.0.car
+    runtime:
+      cncf:
+        minimum: 1.0.0
+        excluded: []
+        tested:
+          - 1.0.0

@@ -1,6 +1,6 @@
 # Fact Lens Drools Provider prototype
 
-This Java 17 experiment uses CNCF 0.5.11 and Drools 10.1.0. The provider CAR
+This Java 17 experiment uses CNCF 1.0.0 and Drools 10.1.0. The provider CAR
 contains the Drools libraries and the trusted rule for
 `nict-publication-survey@1`. Fact Lens requests the CNCF
 `InferenceEngine` service. Its regular assembly resolves the built-in
